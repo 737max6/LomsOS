@@ -1,0 +1,14 @@
+# Runtime data (passwords / home folders)
+os/users.dat
+home/
+
+# build output
+node_modules/
+dist/
+*.log
+_tmp.raw
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

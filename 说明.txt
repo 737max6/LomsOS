@@ -1,0 +1,131 @@
+LomsOS v1.0 · 说明
+=============================
+
+一个跑在 CC: Tweaked 电脑上的图形桌面:
+  · 桌面图标 + 底部任务栏 + 开始菜单
+  · 多窗口 (可移动 / 最小化 / 最大化 / 关闭)
+  · 文件管理器 (浏览/打开/新建/改名/删除)
+  · 记事本 (编辑/保存文本文件)
+  · 终端 (ls / cd / cat / mkdir / rm 等命令)
+  · 应用接口 —— 以后往 /apps 里丢新 .lua 就是新软件
+
+需要
+----
+  · CC: Tweaked 1.100+
+  · 想显示中文必须装 CC UTF-8 Compat
+  · 推荐接一块高级显示屏 (可以手点); 没有屏也能在电脑自己的屏幕上用
+
+启动
+----
+电脑开机自动运行 /startup.lua -> /os/main.lua。
+想回到 CraftOS 命令行: 按 Ctrl+T (程序结束, 回到 shell)。
+想重新进入桌面: 输入 /os/main.lua 回车。
+
+文件结构
+--------
+  /startup.lua          开机启动
+  /os/ui.lua            文字排版 + 帧缓冲 + 绘制工具
+  /os/wm.lua            窗口管理 / 任务栏 / 开始菜单 / 对话框
+  /os/apps.lua          应用注册表 (扫描 /apps)
+  /os/auth.lua          用户系统 (root / user, 密码, sudo, 权限)
+  /os/users.dat         用户数据 (密码哈希 / sudo / allowlua), 自动生成
+  /os/main.lua          启动与主循环
+  /os/config.txt        配置: lang / monitor / scale
+  /apps/files.lua       文件管理器
+  /apps/notepad.lua     记事本
+  /apps/terminal.lua    终端
+  /apps/about.lua       关于
+  /apps/_template.lua   写应用用的模板和接口说明
+
+操作
+----
+触摸屏 / 鼠标:
+  · 点桌面图标 或 点底部 [菜单] 选应用
+  · 开始菜单最下面有 [关机] / [重启] 两项, 点了会先确认, 再关机/重启电脑
+  · 点窗口标题栏 -> 拿起窗口 (标题栏变橙色), 再点目标位置放下
+      (鼠标在终端上时可以直接拖; 显示器触摸就点两下)
+  · 标题栏右边三个按钮: [-] 最小化   [+] 最大化(再点还原)   [x] 关闭
+  · 点任务栏上的窗口按钮: 聚焦 / 再点一下最小化 (最小化后点它恢复)
+  · 文件管理器: 点一下选中, 再点一下打开 (文件夹进入, 文件用记事本打开)
+  · 右侧滚动条: 点哪儿跳哪儿
+
+键盘:
+  · F3        开始菜单
+  · Tab       切换窗口
+  · F4        关闭当前窗口
+  · F6        最小化当前窗口
+  · F7        最大化 / 还原当前窗口
+  · F5        重新扫描 /apps (新丢进去的应用不用重启)
+  · 窗口拖动中: 方向键移动, 回车放下, Esc 取消
+  · 对话框里: 回车确定, 退格删除, Esc 取消 (也可以点按钮)
+
+文件管理器:
+  · 键盘: 上下选 / 回车打开 / Backspace 上一级 / Delete 删除
+          F2 改名 / r 刷新 / 鼠标点选同触摸
+  · 受保护: /os 目录和 /startup.lua 不能改/删 (防止把系统弄坏)
+  · 删除文件夹会连里面所有内容一起删 (有确认框)
+
+记事本:
+  · 键盘输入即可编辑 (支持中文)
+  · F2 保存, 底部 [保存] [另存]
+  · 关闭时若有未保存修改会问你
+  · 左下角显示 行/列
+
+终端:
+  · 输入命令回车执行, 上下键翻历史命令
+  · 常用命令: help / ls / cd / pwd / cat / mkdir / touch / rm / mv / cp
+    echo (支持 > 和 >> 写到文件) / apps / open <应用> / clear / date / id / exit
+  · PageUp/PageDown 翻看输出
+  · 右侧有滚动条: 点哪儿跳哪儿 (顶部最旧, 底部最新)
+  · 例: echo 你好 > /hello.txt    然后 open notepad /hello.txt
+  · /os 和 /startup.lua 同样受保护
+
+应用接口
+--------
+看 /apps/_template.lua, 里面有完整说明和范例。
+简单说: 在 /apps/ 写一个 xxx.lua 返回 { id, name, icon, width, height,
+new(ctx, params) -> { draw(g), action(a), touch(x,y), key(k), char(c) } },
+按 F5 或重启就出现在开始菜单和桌面上。
+
+用户系统
+--------
+两个用户: root (管理员) 和 user (普通用户)。
+首次启动没有密码, 自动以 root 登录; 用 passwd 设了密码之后, 开机/注销
+会弹出登录框 (选 root 或 user + 密码)。
+
+root: 所有权限。 user 的限制:
+  · 只能修改/新建/删除/改名/保存 /home/user 里面的文件 (文件管理器/记事本/终端都一样)
+  · 不能用 reboot / shutdown / allowlua (要用 sudo)
+  · 不能把文件写到 /apps (装软件) —— 因为 /apps 不在 home 里
+  · 不能运行 .lua 文件 (终端 run/lua 命令), 除非 root 允许
+
+终端命令:
+  whoami            显示当前用户
+  su <用户>         切换用户 (目标有密码会要输入)
+  logout            注销 (重新登录)
+  passwd [用户]     设置新密码 (普通用户只能改自己)
+  sudo <命令>       以 root 身份执行一次命令
+                      第一次用 sudo 会让你设置一个新密码 (输两次),
+                      之后每次用 sudo 都要输入这个密码
+  allowlua on|off   root 开关: 是否允许普通用户运行 .lua 文件
+  run <文件.lua>    运行一个脚本 (脚本里的 print 会显示在终端)
+  reboot/shutdown   只有 root 或 sudo 能用
+
+  · sudo 后的命令同样受 .lua 开关等规则约束 (sudo 只是临时变成 root)
+  · 密码只存哈希, 不存明文 (简单的哈希, 不是加密, 别当真实安全用)
+  · /os 和 /startup.lua 任何人(包括 root) 在文件管理器里都不能改删
+
+配置
+----
+/os/config.txt:
+  lang=zh            界面语言
+  monitor=auto       用哪块显示屏 (auto 自动找)
+  scale=auto         字号 (auto / 0.5 / 1 / 1.5 ...)
+
+改完 reboot 生效。
+
+已知限制
+--------
+· 界面是中文, 没装 CC UTF-8 Compat 会乱码/问号
+· 显示器触摸没有拖动事件, 所以窗口是"点标题拿起 -> 点位置放下"
+· 小屏 (1x1 显示器) 能跑但窗口会比较挤

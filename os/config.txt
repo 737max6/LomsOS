@@ -1,0 +1,8 @@
+# LomsOS 配置 (改完在游戏里 reboot 电脑生效)
+# lang: 界面语言 (暂只有 zh)
+lang=zh
+# monitor: auto = 自动找 (优先直接贴在电脑旁边的那块屏);
+#          也可以写具体外设名, 例如 monitor_3 或 top
+monitor=auto
+# scale: 显示屏字号 auto / 0.5 / 1 / 1.5 ... (auto: 小屏会自动用 0.5)
+scale=auto

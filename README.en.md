@@ -1,0 +1,193 @@
+# 🖥️ LomsOS v1.0 🖥️
+
+A graphical desktop OS for **CC: Tweaked** computers — multi-window, file manager, notepad, terminal and a user/permission system.
+
+*[中文](README.md) · **English***
+
+```
+[i]            ┌──────────────────────────────────────┐
+  关于         │ 文件 /                          [-][+][x] │
+               ├──────────────────────────────────────┤
+[F]            │  /                                   │
+  文件         │ D apps                               │
+               │ D home                               │
+[E]            │ D os                                 │
+  记事本       │   startup.lua                49B     │
+               │   说明.txt                   5.7K    │
+[T]            │ [root] 共 5 项 · apps/               │
+  终端         │ [上] [新文件夹] [新文件] [改名] [删除] │
+               └──────────────────────────────────────┘
+[菜单]  文件 /   终端                                  12:34
+```
+
+## How do I download?
+
+  1. Click **Releases** on the right and grab `LomsOS-v1.0.zip`
+  2. Unzip everything into your computer's folder:
+     `saves/<world>/computercraft/computer/<id>/`
+
+Or copy `startup.lua`, `os/` and `apps/` from the repository by hand.
+
+## How do I install?
+
+  1. Make sure **CC: Tweaked 1.100 or newer** is installed (tested on 1.121)
+  2. **Required:** [**CC UTF-8 Compat**](https://github.com/Kondrashka177/CC-UTF8-Compat)
+     — the UI is Chinese, without it Chinese turns into `?`
+  3. Put the files in the computer folder (see above)
+  4. Run `reboot` on the computer in-game, or rejoin the world
+
+An **advanced monitor** (touch) is recommended; the computer's own terminal works too,
+just a bit cramped.
+
+## What happens on boot?
+
+A splash screen shows first, then:
+
+  * **If a user has a password** → a login dialog appears; pick `root` or `user`, then type the password
+  * **No passwords set** (first boot) → you are logged in as `root` directly
+
+## How do I use it?
+
+**Windows**
+
+  * Title bar buttons: `[-]` minimize, `[+]` maximize (click again to restore), `[x]` close
+  * Click the title bar to **pick up** a window (turns orange), then click where you want it
+    (on the computer's own terminal you can drag with the mouse directly)
+  * Click a taskbar button: focus / click again to minimize
+
+**Keyboard**
+
+  * `F3` start menu, `Tab` switch windows, `F4` close window
+  * `F6` minimize, `F7` maximize/restore, `F5` rescan apps
+  * `F2` save in Notepad
+
+**Touch screen**
+
+  * Tap a desktop icon or `[菜单]` at the bottom to open an app
+  * The bottom of the start menu has `关机` (shutdown) and `重启` (reboot), both ask first
+
+## Which apps are included?
+
+| App | What it does |
+|---|---|
+| **文件 (Files)** | Browse, open, create folders/files, rename, delete (with confirm; `/os` and `/startup.lua` protected), scrollbar |
+| **记事本 (Notepad)** | Edit text, save / save as, Chinese input, line/column, warns about unsaved changes |
+| **终端 (Terminal)** | Command line (see below), scrollbar, Up/Down command history |
+| **关于 (About)** | Version and shortcuts |
+
+Drop an `xxx.lua` into `/apps/` and it becomes a new app (copy `apps/_template.lua`),
+press `F5` and it shows up in the menu — no reboot needed.
+
+## User system
+
+Two accounts: **root** (admin) and **user** (regular).
+
+| Operation | root | user |
+|---|---|---|
+| Modify / create / delete / save files | everything | only inside `/home/user` |
+| Write to `/apps` (install software) | ✅ | ❌ |
+| Run `.lua` files | ✅ | ❌ (root can `allowlua on` to allow) |
+| `reboot` / `shutdown` / `allowlua` | ✅ | needs `sudo` |
+
+Useful commands:
+
+```
+whoami              who am I
+su user             switch user (asks password if set)
+logout              log out, back to the login dialog
+passwd              set / change password (root can also do passwd user)
+sudo <command>      run one command as root
+                     the first time you use it, it asks you to set a new password
+allowlua on|off     root-only: allow regular users to run .lua files
+run <file.lua>      run a script
+```
+
+## Terminal commands
+
+| Command | What it does |
+|---|---|
+| `ls` / `cd` / `pwd` | list, change dir, print working dir |
+| `cat` | show a file (first 200 lines) |
+| `mkdir` / `touch` / `rm` / `mv` / `cp` | make dir, touch file, delete, move, copy |
+| `echo text > file` / `>>` | write / append to a file |
+| `apps` / `open <app> [arg]` | list apps / open an app |
+| `run <file.lua>` / `lua <file.lua>` | run a script |
+| `clear` / `date` / `id` / `help` / `exit` | clear, date, computer info, help, close terminal |
+| `reboot` / `shutdown` | reboot / shut down (root only) |
+
+## Configuration
+
+Edit `/os/config.txt` (takes effect after `reboot`):
+
+```
+lang=zh            UI language
+monitor=auto       which monitor to use (auto = first found; or e.g. monitor_3 / top)
+scale=auto         text scale (auto / 0.5 / 1 / 1.5 ...)
+```
+
+System data:
+
+  * `/os/users.dat` — password hashes, sudo password, `allowlua` flag (created automatically)
+  * `/home/user/` — regular user's home folder
+
+## FAQ
+
+**Q: Chinese is showing as `?`?**
+
+Install **CC UTF-8 Compat**, then `reboot`.
+
+**Q: I can't drag windows?**
+
+Monitors have no drag events: **click the title bar to pick up**, then **click where you want it**.
+With a mouse on the computer's own terminal you can drag directly.
+
+**Q: I forgot the password?**
+
+Delete `os/users.dat` on your PC, then `reboot` — it goes back to no password, auto `root` login.
+
+**Q: A regular user can't run .lua files?**
+
+As root (or with `sudo allowlua on`) type `allowlua on` in the terminal.
+
+**Q: How do I get back to the CraftOS shell?**
+
+Press `Ctrl+T`; type `/os/main.lua` and Enter to start the desktop again.
+
+**Q: Are passwords secure?**
+
+Passwords are stored as a simple hash, not real encryption — this is an in-game system,
+don't put real passwords in it.
+
+## File layout
+
+```
+saves/<world>/computercraft/computer/<ID>/
+├─ startup.lua
+├─ 说明.txt
+├─ os/
+│  ├─ ui.lua        text layout + framebuffer + drawing helpers
+│  ├─ wm.lua        window manager / taskbar / start menu / dialogs
+│  ├─ apps.lua      app registry (scans /apps)
+│  ├─ auth.lua      user system (root / user / sudo)
+│  ├─ main.lua      boot and main loop
+│  └─ config.txt    configuration
+└─ apps/
+   ├─ files.lua     file manager
+   ├─ notepad.lua   notepad
+   ├─ terminal.lua  terminal
+   ├─ about.lua     about
+   └─ _template.lua app template and API notes
+```
+
+## Credits
+
+  * [CC: Tweaked](https://github.com/cc-tweaked/CC-Tweaked): terminal / monitor APIs
+  * [CC UTF-8 Compat](https://github.com/Kondrashka177/CC-UTF8-Compat): Chinese text rendering
+
+## License
+
+**MIT** (see `LICENSE`).
+
+## AI
+
+Script written by DeepSeek.
