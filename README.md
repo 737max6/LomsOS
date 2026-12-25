@@ -4,6 +4,16 @@
 
 *[English](README.en.md) · **中文***
 
+![LomsOS 桌面](docs/files.png)
+
+## 截图
+
+| 文件管理器 | 终端 |
+|---|---|
+| ![文件管理器](docs/files.png) | ![终端](docs/terminal-help.png) |
+| **关于** | **终端 ls** |
+| ![关于](docs/about.png) | ![终端 ls](docs/terminal-ls.png) |
+
 ```
 [i]            ┌──────────────────────────────────────┐
   关于         │ 文件 /                          [-][+][x] │
@@ -13,7 +23,7 @@
                │ D home                               │
 [E]            │ D os                                 │
   记事本       │   startup.lua                49B     │
-               │   说明.txt                   5.7K    │
+               │   README.txt                 5.7K    │
 [T]            │ [root] 共 5 项 · apps/               │
   终端         │ [上] [新文件夹] [新文件] [改名] [删除] │
                └──────────────────────────────────────┘
@@ -162,7 +172,7 @@ scale=auto         字号（auto / 0.5 / 1 / 1.5 ...）
 ```
 saves/<世界>/computercraft/computer/<ID>/
 ├─ startup.lua
-├─ 说明.txt
+├─ README.txt
 ├─ os/
 │  ├─ ui.lua        文字排版 + 帧缓冲 + 绘制工具
 │  ├─ wm.lua        窗口管理 / 任务栏 / 开始菜单 / 对话框

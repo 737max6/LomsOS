@@ -4,6 +4,16 @@ A graphical desktop OS for **CC: Tweaked** computers — multi-window, file mana
 
 *[中文](README.md) · **English***
 
+![LomsOS desktop](docs/files.png)
+
+## Screenshots
+
+| File manager | Terminal |
+|---|---|
+| ![File manager](docs/files.png) | ![Terminal](docs/terminal-help.png) |
+| **About** | **Terminal ls** |
+| ![About](docs/about.png) | ![Terminal ls](docs/terminal-ls.png) |
+
 ```
 [i]            ┌──────────────────────────────────────┐
   关于         │ 文件 /                          [-][+][x] │
@@ -13,7 +23,7 @@ A graphical desktop OS for **CC: Tweaked** computers — multi-window, file mana
                │ D home                               │
 [E]            │ D os                                 │
   记事本       │   startup.lua                49B     │
-               │   说明.txt                   5.7K    │
+               │   README.txt                 5.7K    │
 [T]            │ [root] 共 5 项 · apps/               │
   终端         │ [上] [新文件夹] [新文件] [改名] [删除] │
                └──────────────────────────────────────┘
@@ -163,7 +173,7 @@ don't put real passwords in it.
 ```
 saves/<world>/computercraft/computer/<ID>/
 ├─ startup.lua
-├─ 说明.txt
+├─ README.txt
 ├─ os/
 │  ├─ ui.lua        text layout + framebuffer + drawing helpers
 │  ├─ wm.lua        window manager / taskbar / start menu / dialogs
