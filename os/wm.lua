@@ -681,7 +681,6 @@ function M.touch(x, y)
                     minimizeWin(win)
                 elseif not win.max then
                     W.drag = { win = win, offX = x - win.x, offY = y - win.y }
-                    notify("移动窗口: 点目标位置放下 (任务栏可取消)")
                 end
                 return
             end
