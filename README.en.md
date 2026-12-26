@@ -49,6 +49,23 @@ Or copy `startup.lua`, `os/` and `apps/` from the repository by hand.
 An **advanced monitor** (touch) is recommended; the computer's own terminal works too,
 just a bit cramped.
 
+## One-command install (blank computer)
+
+In an empty computer's terminal, type:
+
+```
+wget run https://raw.githubusercontent.com/737max6/LomsOS/main/install.lua
+```
+
+If `raw.githubusercontent.com` is blocked, use the mirror:
+
+```
+wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@main/install.lua
+```
+
+The installer creates `os/`, `apps/`, `startup.lua` and `README.txt`; then type `reboot`.
+(An existing `startup.lua` is backed up to `startup.lua.bak` first.)
+
 ## What happens on boot?
 
 A splash screen shows first, then:

@@ -49,6 +49,23 @@
 推荐接一块**高级显示屏**（可以手点）；没有屏也能在电脑自己的屏幕上用，
 只是窗口会挤一点。
 
+## 一键安装（空电脑）
+
+不想拷文件？在游戏里的空电脑终端输入这一行（需要电脑能访问外网，单机默认开 HTTP）：
+
+```
+wget run https://raw.githubusercontent.com/737max6/LomsOS/main/install.lua
+```
+
+`raw.githubusercontent.com` 不通就用镜像：
+
+```
+wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@main/install.lua
+```
+
+安装器会自动建好 `os/`、`apps/`、`startup.lua`、`README.txt`，装完输入 `reboot` 就能进桌面。
+（已有的 `startup.lua` 会先备份成 `startup.lua.bak`。）
+
 ## 开机是什么样？
 
 启动时先显示启动画面，然后：
