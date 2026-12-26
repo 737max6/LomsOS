@@ -120,11 +120,12 @@ Useful commands:
 
 ```
 whoami              who am I
-su user             switch user (asks password if set)
+su user             switch user (asks password if set; su root always needs the root password)
 logout              log out, back to the login dialog
 passwd              set / change password (root can also do passwd user)
 sudo <command>      run one command as root
                      the first time you use it, it asks you to set a new password
+sudo                (no command) switch to root permanently
 allowlua on|off     root-only: allow regular users to run .lua files
 run <file.lua>      run a script
 ```

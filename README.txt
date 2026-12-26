@@ -101,12 +101,13 @@ root: 所有权限。 user 的限制:
 
 终端命令:
   whoami            显示当前用户
-  su <用户>         切换用户 (目标有密码会要输入)
+  su <用户>         切换用户 (su root 必须输 root 密码; 没设密码不能切)
   logout            注销 (重新登录)
   passwd [用户]     设置新密码 (普通用户只能改自己)
   sudo <命令>       以 root 身份执行一次命令
                       第一次用 sudo 会让你设置一个新密码 (输两次),
                       之后每次用 sudo 都要输入这个密码
+  sudo              (不带命令) 直接切换成 root 身份
   allowlua on|off   root 开关: 是否允许普通用户运行 .lua 文件
   run <文件.lua>    运行一个脚本 (脚本里的 print 会显示在终端)
   reboot/shutdown   只有 root 或 sudo 能用

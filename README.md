@@ -120,11 +120,12 @@ wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@main/install.lua
 
 ```
 whoami              当前用户
-su user             切换用户（有密码会要输）
+su user             切换用户（有密码会要输；su root 必须输 root 密码）
 logout              注销，回登录框
 passwd              设/改密码（root 也能 passwd user）
 sudo <命令>         以 root 身份执行一次
                      第一次用会先让你设置一个新密码
+sudo                （不带命令）切换成 root 身份
 allowlua on|off     root 开关：普通用户能否运行 .lua
 run <文件.lua>      运行脚本
 ```

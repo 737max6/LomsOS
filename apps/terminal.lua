@@ -126,19 +126,27 @@ function M.new(ctx, params)
             scroll = 0
         end
 
-        -- sudo: 以 root 身份执行一次命令
+        -- sudo: 不带命令 = 切换到 root; 带命令 = 以 root 身份执行一次
         local first = line:match("^(%S+)")
         if first == "sudo" then
             local rest = line:sub(5):gsub("^%s+", "")
-            if rest == "" then
-                say("用法: sudo <命令>")
-                return
-            end
+            local switchOnly = (rest == "")
             if AUTH.isRoot(priv) then
-                execute(rest, true)
+                if switchOnly then
+                    say("已经是 root")
+                else
+                    execute(rest, true)
+                end
                 return
             end
-            local function withPriv() execute(rest, true) end
+            local function doPriv()
+                if switchOnly then
+                    AUTH.setUser("root")
+                    say("已切换为: root")
+                else
+                    execute(rest, true)
+                end
+            end
             if not AUTH.sudoHasPassword() then
                 ctx.prompt("首次使用 sudo: 设置新密码", "", function(pw1)
                     if not pw1 or pw1 == "" then
@@ -152,13 +160,13 @@ function M.new(ctx, params)
                         end
                         AUTH.sudoSetPassword(pw1)
                         say("sudo 密码已设置 (以后每次都要输入)")
-                        withPriv()
+                        doPriv()
                     end, true)
                 end, true)
             else
                 ctx.prompt("输入 sudo 密码", "", function(pw)
                     if AUTH.sudoCheck(pw or "") then
-                        withPriv()
+                        doPriv()
                     else
                         say("sudo 密码错误")
                     end
@@ -208,6 +216,7 @@ function M.new(ctx, params)
             say("  logout            重新登录")
             say("  passwd [用户]     设置密码")
             say("  sudo <命令>       以 root 身份执行一次")
+            say("  sudo              (不带命令) 切换到 root")
             say("  allowlua on|off   允许/禁止 user 运行 .lua (root)")
             say("  clear             清屏")
             say("  date              日期时间")
@@ -450,6 +459,8 @@ function M.new(ctx, params)
                 say("未知用户: " .. tostring(target))
             elseif target == AUTH.username() then
                 say("已经是 " .. target)
+            elseif target == "root" and not AUTH.hasPassword("root") then
+                say("root 还没有设置密码, 不能直接切换 (先用 root 登录并 passwd root 设置)")
             elseif not AUTH.hasPassword(target) then
                 AUTH.setUser(target)
                 say("已切换为: " .. target)
