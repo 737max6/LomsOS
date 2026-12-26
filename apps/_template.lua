@@ -19,6 +19,8 @@
 --        char(c)        输入的字符 (中文也能收到)
 --        onClose()      想阻止关闭时返回 false (比如"有未保存修改")
 --        close()        窗口真的关闭时调用
+--        tick()         每秒调用一次 (后台任务也会被调, 最小化时也调)
+--        event(e,p1,p2,p3) 系统事件: speaker_audio_empty / peripheral / peripheral_detach
 --
 -- ctx 提供: ctx.close() / ctx.forceClose() / ctx.setTitle(t)
 --           ctx.openApp(id [,params]) / ctx.notify(text)

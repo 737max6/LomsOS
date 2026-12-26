@@ -103,10 +103,21 @@ A splash screen shows first, then:
 | **文件 (Files)** | Browse, open, create folders/files, rename, delete (with confirm; `/os` and `/startup.lua` protected), scrollbar |
 | **记事本 (Notepad)** | Edit text, save / save as, Chinese input, line/column, warns about unsaved changes |
 | **终端 (Terminal)** | Command line (see below), scrollbar, Up/Down command history |
+| **音乐 (Music)** | Plays `.dfpwm` files in `/music`; pick songs, prev/next, stop, volume; keeps playing in background |
 | **关于 (About)** | Version and shortcuts |
 
 Drop an `xxx.lua` into `/apps/` and it becomes a new app (copy `apps/_template.lua`),
 press `F5` and it shows up in the menu — no reboot needed.
+
+**Music player**
+
+  * Plays `.dfpwm` files in `/music` (optional `/music/names.txt` maps `filename=display name`)
+  * Keyboard: `↑↓` select, `Enter` play/stop, `Space` stop, `←→` prev/next, `=` `-` volume, `r` rescan
+  * Touch: tap a song to play/stop; bottom buttons `[上首] [停止] [下首] [音量-] [音量+] [刷新]`
+  * Keeps playing when **minimized or in the background**; stops when the window is closed
+  * Needs a speaker (attached directly, or reachable through a wired modem)
+  * Convert mp3 / ogg etc. to `.dfpwm` first with the converter tool
+  * Reads `/music` by default; `open music /other/dir` opens another folder
 
 ## User system
 
@@ -214,6 +225,7 @@ saves/<world>/computercraft/computer/<ID>/
    ├─ files.lua     file manager
    ├─ notepad.lua   notepad
    ├─ terminal.lua  terminal
+   ├─ music.lua     music player
    ├─ about.lua     about
    └─ _template.lua app template and API notes
 ```

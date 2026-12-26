@@ -216,6 +216,9 @@ local function main()
         elseif e == "char" then
             WM.char(p1)
             redraw = true
+        elseif e == "speaker_audio_empty" or e == "peripheral" or e == "peripheral_detach" then
+            WM.event(e, p1, p2, p3)
+            if e ~= "speaker_audio_empty" then redraw = true end
         elseif e == "monitor_resize" or e == "term_resize" then
             local w, h = S.scr.getSize()
             if w and h then

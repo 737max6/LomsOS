@@ -35,6 +35,7 @@ LomsOS v1.1 · 说明
   /apps/files.lua       文件管理器
   /apps/notepad.lua     记事本
   /apps/terminal.lua    终端
+  /apps/music.lua       音乐播放器
   /apps/about.lua       关于
   /apps/_template.lua   写应用用的模板和接口说明
 
@@ -81,11 +82,22 @@ LomsOS v1.1 · 说明
   · 例: echo 你好 > /hello.txt    然后 open notepad /hello.txt
   · /os 和 /startup.lua 同样受保护
 
+音乐:
+  · 播放 /music 目录里的 .dfpwm (可选 /music/names.txt: 文件名=显示名)
+  · 键盘: 上下选歌 / 回车播放停止 / 空格停止 / 左右上首下首
+          = - 音量 / r 重新扫描
+  · 触摸: 点歌名 = 播放/停止; 底部 [上首] [停止] [下首] [音量-] [音量+] [刷新]
+  · 最小化或切到别的窗口也会继续播; 关窗口才停止
+  · 需要扬声器 (直接贴电脑, 或用有线调制解调器接线缆)
+  · mp3 等格式要先转成 .dfpwm (用版本目录下的音乐转换工具)
+  · 想换目录: 终端 open music /别的目录
+
 应用接口
 --------
 看 /apps/_template.lua, 里面有完整说明和范例。
 简单说: 在 /apps/ 写一个 xxx.lua 返回 { id, name, icon, width, height,
-new(ctx, params) -> { draw(g), action(a), touch(x,y), key(k), char(c) } },
+new(ctx, params) -> { draw(g), action(a), touch(x,y), key(k), char(c),
+                       tick(), event(e,p1,p2,p3), close() } },
 按 F5 或重启就出现在开始菜单和桌面上。
 
 用户系统

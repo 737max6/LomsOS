@@ -844,10 +844,27 @@ function M.char(c)
     end
 end
 
+-- 每秒 tick: 状态栏倒计时 + 让各个应用做后台事 (比如音乐喂扬声器)
 function M.tick()
     if W.status then
         W.status.ttl = (W.status.ttl or 3) - 1
         if W.status.ttl <= 0 then W.status = nil end
+    end
+    for _, win in ipairs(W.windows) do
+        if win.inst and win.inst.tick and not win.err then
+            local ok, err = pcall(win.inst.tick)
+            if not ok then win.err = tostring(err) end
+        end
+    end
+end
+
+-- 把某些系统事件转给所有应用 (speaker_audio_empty / peripheral ...)
+function M.event(e, p1, p2, p3)
+    for _, win in ipairs(W.windows) do
+        if win.inst and win.inst.event and not win.err then
+            local ok, err = pcall(win.inst.event, e, p1, p2, p3)
+            if not ok then win.err = tostring(err) end
+        end
     end
 end
 
