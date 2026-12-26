@@ -76,6 +76,9 @@ LomsOS v1.2 · 说明
 
 终端:
   · 输入命令回车执行, 上下键翻历史命令
+  · 输入行编辑: 左右移动光标 / Home End / Delete / Ctrl+A 行首 / Ctrl+E 行尾
+    Ctrl+U 清空 / Ctrl+C 取消当前输入 / Ctrl+V 粘贴 (系统剪贴板)
+  · Ctrl+C 不能复制: CC 没有写系统剪贴板的接口; 只能粘贴
   · 常用命令: help / ls / cd / pwd / cat / mkdir / touch / rm / mv / cp
     echo (支持 > 和 >> 写到文件) / apps / open <应用> / clear / date / id / exit
   · PageUp/PageDown 翻看输出

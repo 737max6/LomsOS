@@ -8,7 +8,7 @@ local S, FB, REG, CFG
 local W = {
     windows = {}, nextId = 0, focus = nil,
     startOpen = false, startSel = 1,
-    drag = nil, modal = nil, status = nil,
+    drag = nil, modal = nil, status = nil, ctrl = false,
     barHits = {}, desHits = {}, menuHits = {}, modalHits = {},
 }
 
@@ -213,6 +213,7 @@ function M.init(screen, registry, cfg)
     W.windows, W.nextId, W.focus = {}, 0, nil
     W.startOpen, W.startSel = false, 1
     W.drag, W.modal, W.status = nil, nil, nil
+    W.ctrl = false
     W.barHits, W.desHits, W.menuHits, W.modalHits = {}, {}, {}, {}
 end
 
@@ -699,6 +700,11 @@ end
 
 -- ====================== 键盘 ======================
 function M.key(k)
+    -- 追踪 Ctrl 是否按住 (CC 不直接告诉应用 Ctrl 组合键)
+    local isCtrlKey = (k == keys.leftCtrl or k == keys.rightCtrl)
+    if isCtrlKey then W.ctrl = true end
+    local ctrlDown = (W.ctrl and true) or false
+    if not isCtrlKey then W.ctrl = false end -- 一次组合键只用一次, 防止 Ctrl 状态卡住
     if W.modal then
         local m = W.modal
         if m.kind == "login" then
@@ -800,8 +806,44 @@ function M.key(k)
         return
     end
     if W.focus and W.focus.inst and W.focus.inst.key and not W.focus.err then
-        local ok, err = pcall(W.focus.inst.key, k)
+        local ok, err = pcall(W.focus.inst.key, k, ctrlDown)
         if not ok then W.focus.err = tostring(err) end
+    end
+end
+
+-- 松开 Ctrl 时清掉 Ctrl 状态
+function M.keyUp(k)
+    if k == keys.leftCtrl or k == keys.rightCtrl then
+        W.ctrl = false
+    end
+end
+
+-- 粘贴 (Ctrl+V / Cmd+V 会触发 paste 事件): 对话框写入文字, 或交给当前窗口的 paste(text)
+function M.paste(text)
+    if type(text) ~= "string" then return end
+    local clean = text:gsub("[\r\n\t]", " "):gsub("[%z\1-\31\127]", "")
+    if clean == "" then return end
+    if W.modal then
+        local m = W.modal
+        if m.kind == "prompt" then
+            local chars = UI.chars(clean)
+            while #chars > 0 and UI.clen(m.text) + UI.clen(table.concat(chars)) > 40 do
+                table.remove(chars)
+            end
+            if #chars > 0 then m.text = m.text .. table.concat(chars) end
+        elseif m.kind == "login" then
+            local chars = UI.chars(clean)
+            while #chars > 0 and UI.nchars(m.text or "") + #chars > 32 do
+                table.remove(chars)
+            end
+            if #chars > 0 then m.text = (m.text or "") .. table.concat(chars) end
+        end
+        return
+    end
+    local win = W.focus
+    if win and win.inst and win.inst.paste and not win.err then
+        local ok, err = pcall(win.inst.paste, clean)
+        if not ok then win.err = tostring(err) end
     end
 end
 

@@ -78,6 +78,7 @@ function M.new(ctx, params)
     end
     local out = {}
     local input = ""
+    local cur = 0 -- 光标在 input 里的字符位置 (前面有几个字符)
     local hist = {}
     local hidx = 0
     local scroll = 0
@@ -88,6 +89,33 @@ function M.new(ctx, params)
 
     local function say(s) out[#out + 1] = tostring(s) end
     local function promptStr() return AUTH.username() .. ":" .. cwd .. "> " end
+
+    -- cur 个字符之后, 在 input 里的字节位置 (1-based)
+    local function inByte(n)
+        local i = 1
+        for _ = 1, n do
+            local cp, len = UI.decodeAt(input, i)
+            if not cp then break end
+            i = i + len
+        end
+        return i
+    end
+
+    -- 在光标处插入文字 (粘贴 / 打字都走这里)
+    local function insertText(text)
+        if type(text) ~= "string" or text == "" then return end
+        text = text:gsub("[\r\n\t]", " "):gsub("[%z\1-\31\127]", "")
+        if text == "" then return end
+        local chars = UI.chars(text)
+        while #chars > 0 and UI.clen(input) + UI.clen(table.concat(chars)) > 200 do
+            table.remove(chars)
+        end
+        text = table.concat(chars)
+        if text == "" then return end
+        local b = inByte(cur)
+        input = input:sub(1, b - 1) .. text .. input:sub(b)
+        cur = cur + #chars
+    end
 
     local function resolve(p)
         if p == nil or p == "" then return cwd end
@@ -222,6 +250,8 @@ function M.new(ctx, params)
             say("  date              日期时间")
             say("  id                电脑信息")
             say("  exit              关闭终端")
+            say("编辑: ←→ 移动  Home/End  Ctrl+A 行首  Ctrl+E 行尾  Ctrl+U 清空")
+            say("      Ctrl+C 取消输入  Ctrl+V 粘贴  Backspace/Delete 删除")
         elseif cmd == "ls" or cmd == "dir" then
             local target = resolve(a2)
             if not fs.exists(target) then
@@ -590,41 +620,99 @@ function M.new(ctx, params)
                 gfx.pad(w, 1 + i, 1, " ", colors.white, on and colors.lightGray or colors.gray)
             end
         end
-        -- 输入行
-        local line = promptStr() .. input
-        local cells = UI.clen(line)
+        -- 输入行 (支持光标位置)
+        local prompt = promptStr()
         local maxCells = w - 1
-        if cells > maxCells then
-            local chars = UI.chars(line)
-            while #chars > 0 and cells > maxCells do
-                local first = table.remove(chars, 1)
-                cells = cells - UI.clen(first)
-            end
-            line = table.concat(chars)
-            cells = UI.clen(line)
+        local pchars = UI.chars(prompt)
+        local ichars = UI.chars(input)
+        local all = {}
+        for _, ch in ipairs(pchars) do all[#all + 1] = ch end
+        for _, ch in ipairs(ichars) do all[#all + 1] = ch end
+        local cursorIndex = #pchars + cur + 1
+        if cursorIndex < 1 then cursorIndex = 1 end
+        if cursorIndex > #all + 1 then cursorIndex = #all + 1 end
+        local s = 1
+        local pre = 0
+        for i = 1, cursorIndex - 1 do pre = pre + UI.clen(all[i]) end
+        while s < cursorIndex and pre > maxCells - 1 do
+            pre = pre - UI.clen(all[s])
+            s = s + 1
         end
-        gfx.pad(1, h, w, line, colors.white, colors.black)
-        local cx = cells + 1
+        local used, disp = 0, {}
+        for i = s, #all do
+            local cw = UI.clen(all[i])
+            if used + cw > maxCells then break end
+            disp[#disp + 1] = all[i]
+            used = used + cw
+        end
+        gfx.pad(1, h, w, table.concat(disp), colors.white, colors.black)
+        local cx = pre + 1
+        if cx < 1 then cx = 1 end
         if cx > w then cx = w end
-        gfx.put(cx, h, " ", colors.black, colors.white)
+        local cch = " "
+        if cur < #ichars then
+            local bpos = inByte(cur)
+            local cp, len = UI.decodeAt(input, bpos)
+            if cp then cch = input:sub(bpos, bpos + len - 1) end
+        end
+        gfx.put(cx, h, cch, colors.black, colors.white)
     end
 
-    local function key(k)
+    local function key(k, ctrl)
+        if k == keys.leftCtrl or k == keys.rightCtrl then return end
+        if ctrl then
+            if k == keys.c then
+                if input ~= "" then
+                    say(promptStr() .. input .. "^C")
+                else
+                    say("^C")
+                end
+                input, cur = "", 0
+                scroll = 0
+                return
+            elseif k == keys.a then
+                cur = 0
+                return
+            elseif k == keys.e then
+                cur = UI.nchars(input)
+                return
+            elseif k == keys.u then
+                input, cur = "", 0
+                return
+            end
+        end
         if k == keys.enter or k == keys.numPadEnter then
             execute(input)
-            input = ""
+            input, cur = "", 0
         elseif k == keys.backspace then
-            local s = input
-            local n = #s
-            if n > 0 then
-                local i = n
-                while i > 1 and s:byte(i) >= 0x80 and s:byte(i) < 0xC0 do i = i - 1 end
-                input = s:sub(1, i - 1)
+            if cur > 0 then
+                local b = inByte(cur)
+                local i = b - 1
+                while i > 1 and input:byte(i) >= 0x80 and input:byte(i) < 0xC0 do i = i - 1 end
+                input = input:sub(1, i - 1) .. input:sub(b)
+                cur = cur - 1
             end
+        elseif k == keys.delete then
+            if cur < UI.nchars(input) then
+                local b = inByte(cur)
+                local cp, len = UI.decodeAt(input, b)
+                if len then
+                    input = input:sub(1, b - 1) .. input:sub(b + len)
+                end
+            end
+        elseif k == keys.left then
+            if cur > 0 then cur = cur - 1 end
+        elseif k == keys.right then
+            if cur < UI.nchars(input) then cur = cur + 1 end
+        elseif k == keys.home then
+            cur = 0
+        elseif k == keys["end"] then
+            cur = UI.nchars(input)
         elseif k == keys.up then
             if #hist > 0 then
                 if hidx > 1 then hidx = hidx - 1 end
                 input = hist[hidx] or ""
+                cur = UI.nchars(input)
             end
         elseif k == keys.down then
             if #hist > 0 then
@@ -635,6 +723,7 @@ function M.new(ctx, params)
                     hidx = #hist + 1
                     input = ""
                 end
+                cur = UI.nchars(input)
             end
         elseif k == keys.pageUp then
             scroll = scroll + viewH
@@ -647,8 +736,11 @@ function M.new(ctx, params)
         if not c or c == "" then return end
         local b = c:byte(1)
         if b < 0x20 or b == 0x7F then return end
-        if UI.clen(input) + UI.clen(c) > 200 then return end
-        input = input .. c
+        insertText(c)
+    end
+
+    local function onPaste(text)
+        insertText(text)
     end
 
     -- 点右侧滚动条: 按位置跳转 (顶部 = 最旧, 底部 = 最新)
@@ -668,6 +760,7 @@ function M.new(ctx, params)
         touch = touch,
         key = key,
         char = onChar,
+        paste = onPaste,
     }
 end
 

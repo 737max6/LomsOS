@@ -167,6 +167,13 @@ run <file.lua>      run a script
 | `clear` / `date` / `id` / `help` / `exit` | clear, date, computer info, help, close terminal |
 | `reboot` / `shutdown` | reboot / shut down (root only) |
 
+**Terminal input line**: `←→` move cursor, `Home`/`End`, `Delete`, `Ctrl+A` start of line,
+`Ctrl+E` end of line, `Ctrl+U` clear, `Ctrl+C` cancel current input, `Ctrl+V` paste
+(system clipboard; also works in dialog input boxes).
+
+> CC: Tweaked has no API to write the system clipboard, so you can paste but cannot copy
+> from the terminal to outside the game — `Ctrl+C` in the terminal cancels the current input.
+
 ## Configuration
 
 Edit `/os/config.txt` (takes effect after `reboot`):

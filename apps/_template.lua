@@ -15,8 +15,9 @@
 --        draw(g)        每次重绘时调用, 用 g 画满整个内容区
 --        action(a, x, y) 点击 g.hit()/g.button() 登记的点击区域
 --        touch(x, y)    点击内容区其它位置 (本地坐标, 从内容区左上 1,1 开始)
---        key(k)         键盘按键 (keys.xxx)
+--        key(k, ctrl)   键盘按键; ctrl=true 表示按住 Ctrl (Ctrl+V 走 paste, 不经过这里)
 --        char(c)        输入的字符 (中文也能收到)
+--        paste(text)    Ctrl+V / Cmd+V 粘贴进来的文字
 --        onClose()      想阻止关闭时返回 false (比如"有未保存修改")
 --        close()        窗口真的关闭时调用
 --        tick()         每秒调用一次 (后台任务也会被调, 最小化时也调)

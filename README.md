@@ -164,6 +164,12 @@ run <文件.lua>      运行脚本
 | `clear` / `date` / `id` / `help` / `exit` | 清屏、时间、电脑信息、帮助、关终端 |
 | `reboot` / `shutdown` | 重启 / 关机（仅 root） |
 
+**终端输入行**：`←→` 移动光标、`Home`/`End`、`Delete`、`Ctrl+A` 行首、`Ctrl+E` 行尾、`Ctrl+U` 清空、
+`Ctrl+C` 取消当前输入、`Ctrl+V` 粘贴（系统剪贴板，对话框输入框里也能粘）。
+
+> CC: Tweaked 没有「写系统剪贴板」的接口，所以只能粘贴，不能把终端里的字复制到游戏外 ——
+> `Ctrl+C` 在终端里是取消当前输入（不是复制）。
+
 ## 配置
 
 打开 `/os/config.txt`（改完 `reboot` 生效）：
