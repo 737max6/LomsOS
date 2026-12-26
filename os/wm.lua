@@ -331,20 +331,24 @@ end
 local function drawWindow(win)
     local x, y, w, h = win.x, win.y, win.w, win.h
     local focused = (W.focus == win)
-    -- 外框
-    FB.rect(x, y, w, h, colors.white, colors.gray)
+    local dragging = (W.drag and W.drag.win == win)
+    -- 外框: 聚焦青色 / 未聚焦灰色 / 拖动时橙色
+    local frameBg = dragging and colors.orange or (focused and colors.cyan or colors.gray)
+    FB.rect(x, y, w, h, colors.white, frameBg)
     -- 标题栏
-    local tbBg = focused and colors.blue or colors.gray
-    if W.drag and W.drag.win == win then tbBg = colors.orange end
+    local tbBg = dragging and colors.orange or (focused and colors.cyan or colors.gray)
+    local tbFg = (focused or dragging) and colors.black or colors.white
     FB.rect(x, y, w, 1, colors.white, tbBg)
     local minX = x + w - 9
     local maxX = x + w - 6
     local closeX = x + w - 3
     local titleMax = minX - x - 2
     if titleMax < 1 then titleMax = 1 end
-    FB.put(x + 1, y, " " .. UI.trunc(win.title or "", titleMax), colors.white, tbBg)
-    FB.put(minX, y, "[-]", colors.white, colors.lightBlue)
-    FB.put(maxX, y, win.max and "[=]" or "[+]", colors.white, colors.lightBlue)
+    local titleStr = win.title or ""
+    if dragging then titleStr = "移动: " .. titleStr end
+    FB.put(x + 1, y, " " .. UI.trunc(titleStr, titleMax), tbFg, tbBg)
+    FB.put(minX, y, "[-]", colors.black, colors.lightBlue)
+    FB.put(maxX, y, win.max and "[=]" or "[+]", colors.black, colors.lightBlue)
     FB.put(closeX, y, "[x]", colors.white, colors.red)
 
     local gx, gy, gw, gh = x + 1, y + 1, w - 2, h - 2
@@ -661,6 +665,7 @@ function M.touch(x, y)
                     minimizeWin(win)
                 elseif not win.max then
                     W.drag = { win = win, offX = x - win.x, offY = y - win.y }
+                    notify("移动窗口: 点目标位置放下 (Esc 取消)")
                 end
                 return
             end
