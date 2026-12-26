@@ -665,7 +665,7 @@ function M.touch(x, y)
                     minimizeWin(win)
                 elseif not win.max then
                     W.drag = { win = win, offX = x - win.x, offY = y - win.y }
-                    notify("移动窗口: 点目标位置放下 (Esc 取消)")
+                    notify("移动窗口: 点目标位置放下 (退格取消)")
                 end
                 return
             end
@@ -739,7 +739,7 @@ function M.key(k)
         else
             if k == keys.enter or k == keys.numPadEnter then
                 modalClose(true)
-            elseif k == KEY_ESC then
+            elseif k == KEY_ESC or k == keys.backspace then
                 modalClose(false)
             end
         end
@@ -748,7 +748,7 @@ function M.key(k)
     if W.startOpen then
         local list = REG.list or {}
         local total = #list + #MENU_SPECIAL
-        if k == KEY_ESC then
+        if k == KEY_ESC or k == keys.f3 then
             W.startOpen = false
         elseif k == keys.up then
             W.startSel = math.max(1, W.startSel - 1)
@@ -769,7 +769,11 @@ function M.key(k)
     end
     if W.drag then
         local win = W.drag.win
-        if k == KEY_ESC then W.drag = nil; return end
+        if k == KEY_ESC or k == keys.backspace then
+            W.drag = nil
+            notify("已取消移动")
+            return
+        end
         if k == keys.enter or k == keys.numPadEnter then W.drag = nil; return end
         if k == keys.left then moveWindow(win, win.x - 1, win.y); return end
         if k == keys.right then moveWindow(win, win.x + 1, win.y); return end

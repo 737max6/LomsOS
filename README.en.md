@@ -81,7 +81,9 @@ A splash screen shows first, then:
 **Windows**
 
   * Title bar buttons: `[-]` minimize, `[+]` maximize (click again to restore), `[x]` close
-  * Click the title bar to **pick up** a window (turns orange), then click where you want it
+  * Click the title bar to **pick up** a window (the whole frame turns orange, title becomes
+    `移动: ...`, and the taskbar shows a hint), then click where you want it; arrow keys nudge,
+    `Enter` drops, `Backspace` cancels
     (on the computer's own terminal you can drag with the mouse directly)
   * Click a taskbar button: focus / click again to minimize
 
