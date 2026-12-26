@@ -1,4 +1,4 @@
-# 🖥️ LomsOS v1.1 🖥️
+# 🖥️ LomsOS v1.2 🖥️
 
 在 CC: Tweaked 电脑上跑的图形桌面操作系统 —— 多窗口、文件管理、记事本、终端、用户权限，全都有。
 
@@ -32,7 +32,7 @@
 
 ## 如何下载？
 
-  1. 点击 **Releases**，下载 `LomsOS-v1.1.zip`
+  1. 点击 **Releases**，下载 `LomsOS-v1.2.zip`
   2. 解压后把里面的东西全部放进电脑目录
      `saves/<世界名>/computercraft/computer/<电脑ID>/`
 
@@ -54,19 +54,19 @@
 不想拷文件？在游戏里的空电脑终端输入这一行（需要电脑能访问外网，单机默认开 HTTP）：
 
 ```
-wget run https://raw.githubusercontent.com/737max6/LomsOS/v1.1.0/install.lua
+wget run https://raw.githubusercontent.com/737max6/LomsOS/v1.2.0/install.lua
 ```
 
 `raw.githubusercontent.com` 不通就用镜像：
 
 ```
-wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.1.0/install.lua
+wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.2.0/install.lua
 ```
 
 安装器会自动建好 `os/`、`apps/`、`startup.lua`、`README.txt`，装完输入 `reboot` 就能进桌面。
 （已有的 `startup.lua` 会先备份成 `startup.lua.bak`。）
 
-> 链接里的 `v1.1.0` 是固定版本号，别改回 `@main` —— jsDelivr 对 `@main` 有缓存，
+> 链接里的 `v1.2.0` 是固定版本号，别改回 `@main` —— jsDelivr 对 `@main` 有缓存，
 > 可能下到旧文件（装完还是旧版本）。
 
 ## 开机是什么样？
@@ -118,6 +118,7 @@ wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.1.0/install.lua
   * 需要扬声器（贴着电脑，或用有线调制解调器接到线缆上都行）
   * mp3 / ogg 等要先转成 `.dfpwm` 再放进去（用你之前的音乐转换工具）
   * 默认读 `/music`；也可以 `open music /其他目录` 换目录
+  * 音乐播放器也有单独仓库：[LomsOS-Music](https://github.com/737max6/LomsOS-Music)
 
 ## 用户系统
 

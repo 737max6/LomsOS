@@ -1,4 +1,4 @@
-# 🖥️ LomsOS v1.1 🖥️
+# 🖥️ LomsOS v1.2 🖥️
 
 A graphical desktop OS for **CC: Tweaked** computers — multi-window, file manager, notepad, terminal and a user/permission system.
 
@@ -32,7 +32,7 @@ A graphical desktop OS for **CC: Tweaked** computers — multi-window, file mana
 
 ## How do I download?
 
-  1. Click **Releases** on the right and grab `LomsOS-v1.1.zip`
+  1. Click **Releases** on the right and grab `LomsOS-v1.2.zip`
   2. Unzip everything into your computer's folder:
      `saves/<world>/computercraft/computer/<id>/`
 
@@ -54,19 +54,19 @@ just a bit cramped.
 In an empty computer's terminal, type:
 
 ```
-wget run https://raw.githubusercontent.com/737max6/LomsOS/v1.1.0/install.lua
+wget run https://raw.githubusercontent.com/737max6/LomsOS/v1.2.0/install.lua
 ```
 
 If `raw.githubusercontent.com` is blocked, use the mirror:
 
 ```
-wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.1.0/install.lua
+wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.2.0/install.lua
 ```
 
 The installer creates `os/`, `apps/`, `startup.lua` and `README.txt`; then type `reboot`.
 (An existing `startup.lua` is backed up to `startup.lua.bak` first.)
 
-> Keep the `v1.1.0` tag in the URL instead of `@main`: jsDelivr caches branches and
+> Keep the `v1.2.0` tag in the URL instead of `@main`: jsDelivr caches branches and
 > may serve stale (old-version) files.
 
 ## What happens on boot?
@@ -119,6 +119,7 @@ press `F5` and it shows up in the menu — no reboot needed.
   * Needs a speaker (attached directly, or reachable through a wired modem)
   * Convert mp3 / ogg etc. to `.dfpwm` first with the converter tool
   * Reads `/music` by default; `open music /other/dir` opens another folder
+  * The music player also has its own repo: [LomsOS-Music](https://github.com/737max6/LomsOS-Music)
 
 ## User system
 

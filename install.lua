@@ -1,13 +1,13 @@
 -- ============================================================
 --  LomsOS 一键安装器
 --  在空电脑上输入 (版本号固定, 避免 CDN 缓存到旧文件):
---    wget run https://raw.githubusercontent.com/737max6/LomsOS/v1.1.0/install.lua
+--    wget run https://raw.githubusercontent.com/737max6/LomsOS/v1.2.0/install.lua
 --  或者用镜像:
---    wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.1.0/install.lua
+--    wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.2.0/install.lua
 --  装完输入 reboot 进入 LomsOS
 -- ============================================================
 
-local VERSION = "1.1.0"
+local VERSION = "1.2.0"
 
 local MIRRORS = {
     "https://raw.githubusercontent.com/737max6/LomsOS/v" .. VERSION .. "/",
@@ -27,6 +27,7 @@ local FILES = {
     "apps/_template.lua",
     "apps/about.lua",
     "apps/files.lua",
+    "apps/music.lua",
     "apps/notepad.lua",
     "apps/terminal.lua",
 }
@@ -39,7 +40,7 @@ end
 
 if not http then
     print("HTTP API 被禁用了, 无法在线安装。")
-    print("请在 CC: Tweaked 配置里开启 HTTP, 或者手动下载 LomsOS-v1.1.zip 解压。")
+    print("请在 CC: Tweaked 配置里开启 HTTP, 或者手动下载 LomsOS-v1.2.zip 解压。")
     return
 end
 
@@ -69,7 +70,7 @@ if not base then
     print("所有镜像都连不上。请确认:")
     print("  1. 电脑的 HTTP API 已开启")
     print("  2. 能访问外网 (raw.githubusercontent.com 在国内可能不通, 会试 jsDelivr)")
-    print("  3. 也可以手动下载 LomsOS-v1.1.zip 解压到电脑目录")
+    print("  3. 也可以手动下载 LomsOS-v1.2.zip 解压到电脑目录")
     return
 end
 
@@ -123,5 +124,5 @@ for _, rel in ipairs(FILES) do
 end
 
 print("")
-print("LomsOS v1.1 安装完成!")
+print("LomsOS v1.2 安装完成!")
 print("输入 reboot 重启, 开机就会自动进入 LomsOS")
