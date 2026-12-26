@@ -415,15 +415,6 @@ local function drawTaskbar()
         hits[#hits + 1] = { x = x, y = y, w = ww, h = 1, a = "win:" .. win.id }
         x = x + ww + 1
     end
-    -- 拖动窗口时: 任务栏给一个可点的 [取消移动] 按钮 (不用键盘也能取消)
-    if W.drag then
-        local label = (S.w < 32) and "[取消]" or "[取消移动]"
-        local dww = UI.clen(label)
-        if x + dww - 1 <= rightLimit then
-            FB.put(x, y, label, colors.white, colors.red)
-            hits[#hits + 1] = { x = x, y = y, w = dww, h = 1, a = "dragcancel" }
-        end
-    end
     W.barHits = hits
 end
 
@@ -634,13 +625,6 @@ function M.touch(x, y)
         return
     end
     if W.drag then
-        local a = hitTest(W.barHits, x, y)
-        if a == "dragcancel" then
-            W.drag = nil
-            W.status = nil
-            return
-        end
-        if y >= S.h then return end
         local d = W.drag
         if d.win then moveWindow(d.win, x - d.offX, y - d.offY) end
         W.drag = nil
@@ -713,16 +697,6 @@ function M.release()
     if W.drag then W.drag = nil end
 end
 
--- 右键取消移动 (电脑终端上用鼠标时)
-function M.cancelDrag()
-    if W.drag then
-        W.drag = nil
-        W.status = nil
-        return true
-    end
-    return false
-end
-
 -- ====================== 键盘 ======================
 function M.key(k)
     if W.modal then
@@ -792,7 +766,6 @@ function M.key(k)
         end
         return
     end
-    -- 移动窗口只需要鼠标/触摸: 拖动时忽略键盘
     if W.drag then return end
     if k == keys.f3 then
         W.startOpen = true
