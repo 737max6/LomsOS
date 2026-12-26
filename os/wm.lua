@@ -793,19 +793,8 @@ function M.key(k)
         end
         return
     end
-    if W.drag then
-        local win = W.drag.win
-        if k == KEY_ESC or k == keys.backspace then
-            W.drag = nil
-            notify("已取消移动")
-            return
-        end
-        if k == keys.enter or k == keys.numPadEnter then W.drag = nil; return end        if k == keys.left then moveWindow(win, win.x - 1, win.y); return end
-        if k == keys.right then moveWindow(win, win.x + 1, win.y); return end
-        if k == keys.up then moveWindow(win, win.x, win.y - 1); return end
-        if k == keys.down then moveWindow(win, win.x, win.y + 1); return end
-        return
-    end
+    -- 移动窗口只需要鼠标/触摸: 拖动时忽略键盘
+    if W.drag then return end
     if k == keys.f3 then
         W.startOpen = true
         W.startSel = 1
