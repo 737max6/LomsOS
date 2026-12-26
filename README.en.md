@@ -1,4 +1,4 @@
-# 🖥️ LomsOS v1.0 🖥️
+# 🖥️ LomsOS v1.1 🖥️
 
 A graphical desktop OS for **CC: Tweaked** computers — multi-window, file manager, notepad, terminal and a user/permission system.
 
@@ -32,7 +32,7 @@ A graphical desktop OS for **CC: Tweaked** computers — multi-window, file mana
 
 ## How do I download?
 
-  1. Click **Releases** on the right and grab `LomsOS-v1.0.zip`
+  1. Click **Releases** on the right and grab `LomsOS-v1.1.zip`
   2. Unzip everything into your computer's folder:
      `saves/<world>/computercraft/computer/<id>/`
 
@@ -70,8 +70,8 @@ The installer creates `os/`, `apps/`, `startup.lua` and `README.txt`; then type 
 
 A splash screen shows first, then:
 
-  * **If a user has a password** → a login dialog appears; pick `root` or `user`, then type the password
-  * **No passwords set** (first boot) → you are logged in as `root` directly
+  * **If a user has a password** → a login dialog appears, `user` selected by default; pick `root` or `user`, then type the password
+  * **No passwords set** (first boot) → you are logged in as **user** directly (to get root, type `sudo`)
 
 ## How do I use it?
 
@@ -115,6 +115,14 @@ Two accounts: **root** (admin) and **user** (regular).
 | Write to `/apps` (install software) | ✅ | ❌ |
 | Run `.lua` files | ✅ | ❌ (root can `allowlua on` to allow) |
 | `reboot` / `shutdown` / `allowlua` | ✅ | needs `sudo` |
+
+**The system boots as `user` by default.** While root has no password, `su root` and choosing
+root in the login dialog are both refused; use `sudo` to become root (the first time sets a
+sudo password), then `passwd root` to give root a password.
+
+**The sudo password is the root password.** The first time `sudo` asks you to set a new
+password, root's password is set to the same one, so `su root` and root login use it too.
+Changing it with `passwd root` also updates the sudo password.
 
 Useful commands:
 
@@ -171,7 +179,7 @@ With a mouse on the computer's own terminal you can drag directly.
 
 **Q: I forgot the password?**
 
-Delete `os/users.dat` on your PC, then `reboot` — it goes back to no password, auto `root` login.
+Delete `os/users.dat` on your PC, then `reboot` — it goes back to no password, auto `user` login.
 
 **Q: A regular user can't run .lua files?**
 

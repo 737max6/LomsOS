@@ -37,7 +37,7 @@ end
 
 if not http then
     print("HTTP API 被禁用了, 无法在线安装。")
-    print("请在 CC: Tweaked 配置里开启 HTTP, 或者手动下载 LomsOS-v1.0.zip 解压。")
+    print("请在 CC: Tweaked 配置里开启 HTTP, 或者手动下载 LomsOS-v1.1.zip 解压。")
     return
 end
 
@@ -67,7 +67,7 @@ if not base then
     print("所有镜像都连不上。请确认:")
     print("  1. 电脑的 HTTP API 已开启")
     print("  2. 能访问外网 (raw.githubusercontent.com 在国内可能不通, 会试 jsDelivr)")
-    print("  3. 也可以手动下载 LomsOS-v1.0.zip 解压到电脑目录")
+    print("  3. 也可以手动下载 LomsOS-v1.1.zip 解压到电脑目录")
     return
 end
 
@@ -121,5 +121,5 @@ for _, rel in ipairs(FILES) do
 end
 
 print("")
-print("LomsOS 安装完成!")
+print("LomsOS v1.1 安装完成!")
 print("输入 reboot 重启, 开机就会自动进入 LomsOS")

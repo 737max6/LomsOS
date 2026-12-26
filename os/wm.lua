@@ -123,6 +123,11 @@ end
 -- ---------- 登录框 (root / user) ----------
 local function loginAttempt(m)
     local u = m.user
+    if u == "root" and not AUTH.hasPassword("root") then
+        m.err = "root 未设密码, 请用 sudo 切换"
+        m.text = ""
+        return
+    end
     if AUTH.hasPassword(u) and not AUTH.checkPassword(u, m.text or "") then
         m.err = "密码错误"
         m.text = ""
@@ -138,10 +143,9 @@ local function loginAttempt(m)
 end
 
 function M.login(canCancel, cb)
-    local cur = AUTH.user or "root"
     W.modal = {
         kind = "login",
-        user = (cur == "user") and "user" or "root",
+        user = "user",
         text = "",
         canCancel = canCancel,
         cb = cb,

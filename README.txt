@@ -1,4 +1,4 @@
-LomsOS v1.0 · 说明
+LomsOS v1.1 · 说明
 =============================
 
 一个跑在 CC: Tweaked 电脑上的图形桌面:
@@ -18,6 +18,7 @@ LomsOS v1.0 · 说明
 启动
 ----
 电脑开机自动运行 /startup.lua -> /os/main.lua。
+开机默认以 user (普通用户) 登录; 想用 root 在终端输入 sudo (见下)。
 想回到 CraftOS 命令行: 按 Ctrl+T (程序结束, 回到 shell)。
 想重新进入桌面: 输入 /os/main.lua 回车。
 
@@ -90,14 +91,21 @@ new(ctx, params) -> { draw(g), action(a), touch(x,y), key(k), char(c) } },
 用户系统
 --------
 两个用户: root (管理员) 和 user (普通用户)。
-首次启动没有密码, 自动以 root 登录; 用 passwd 设了密码之后, 开机/注销
-会弹出登录框 (选 root 或 user + 密码)。
+开机默认以 user 登录 (以前默认 root); 用 passwd 设了密码之后, 开机/注销
+会弹出登录框 (默认选 user; 选 root 要输 root 密码)。
+root 没设密码时: su root 和登录框选 root 都会被拒绝; 用 sudo 切到 root 再 passwd root 设置。
 
 root: 所有权限。 user 的限制:
   · 只能修改/新建/删除/改名/保存 /home/user 里面的文件 (文件管理器/记事本/终端都一样)
   · 不能用 reboot / shutdown / allowlua (要用 sudo)
   · 不能把文件写到 /apps (装软件) —— 因为 /apps 不在 home 里
   · 不能运行 .lua 文件 (终端 run/lua 命令), 除非 root 允许
+
+  sudo 密码 = root 密码:
+  · 第一次用 sudo 设置的新密码, 同时就是 root 的密码
+  · 之后 su root / 登录框选 root 都用这个密码
+  · root 用 passwd 改密码也会同步改 sudo 密码
+  · 还没设过 sudo/root 密码时, su root 和登录框选 root 都会被拒绝
 
 终端命令:
   whoami            显示当前用户
@@ -106,7 +114,7 @@ root: 所有权限。 user 的限制:
   passwd [用户]     设置新密码 (普通用户只能改自己)
   sudo <命令>       以 root 身份执行一次命令
                       第一次用 sudo 会让你设置一个新密码 (输两次),
-                      之后每次用 sudo 都要输入这个密码
+                      这个密码同时就是 root 的密码; 之后每次用 sudo 都要输入
   sudo              (不带命令) 直接切换成 root 身份
   allowlua on|off   root 开关: 是否允许普通用户运行 .lua 文件
   run <文件.lua>    运行一个脚本 (脚本里的 print 会显示在终端)

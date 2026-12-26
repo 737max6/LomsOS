@@ -159,7 +159,7 @@ function M.new(ctx, params)
                             return
                         end
                         AUTH.sudoSetPassword(pw1)
-                        say("sudo 密码已设置 (以后每次都要输入)")
+                        say("sudo 密码已设置 (同时就是 root 密码, 以后每次都要输入)")
                         doPriv()
                     end, true)
                 end, true)

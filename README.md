@@ -1,4 +1,4 @@
-# 🖥️ LomsOS v1.0 🖥️
+# 🖥️ LomsOS v1.1 🖥️
 
 在 CC: Tweaked 电脑上跑的图形桌面操作系统 —— 多窗口、文件管理、记事本、终端、用户权限，全都有。
 
@@ -32,7 +32,7 @@
 
 ## 如何下载？
 
-  1. 点击 **Releases**，下载 `LomsOS-v1.0.zip`
+  1. 点击 **Releases**，下载 `LomsOS-v1.1.zip`
   2. 解压后把里面的东西全部放进电脑目录
      `saves/<世界名>/computercraft/computer/<电脑ID>/`
 
@@ -70,8 +70,8 @@ wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@main/install.lua
 
 启动时先显示启动画面，然后：
 
-  * **有用户设了密码** → 弹出登录框，选 `root` 或 `user` 再输密码
-  * **没设密码**（第一次启动）→ 直接以 `root` 进入
+  * **有用户设了密码** → 弹出登录框，默认选 `user`；要 root 就点/切到 `root` 再输密码
+  * **没设密码**（第一次启动）→ 直接以 **user** 进入（想用 root：终端输入 `sudo`）
 
 ## 如何操作？
 
@@ -115,6 +115,12 @@ wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@main/install.lua
 | 往 `/apps` 装软件 | ✅ | ❌ |
 | 运行 `.lua` 文件 | ✅ | ❌（root 可以 `allowlua on` 开放） |
 | `reboot` / `shutdown` / `allowlua` | ✅ | 需要 `sudo` |
+
+**开机默认以 `user` 登录。** root 没设密码时，`su root` 和登录框里选 root 都会被拒绝；
+先用 `sudo` 切到 root（第一次会设 sudo 密码），再 `passwd root` 给 root 设个密码就行。
+
+**sudo 密码 = root 密码。** 第一次用 `sudo` 设置新密码时，root 的密码也会一起设成同一个；
+之后 `su root` / 登录框选 root 都用这个密码。反过来用 `passwd root` 改密码也会同步改 sudo 密码。
 
 常用命令：
 
@@ -171,7 +177,7 @@ scale=auto         字号（auto / 0.5 / 1 / 1.5 ...）
 
 **Q：把密码忘了？**
 
-在电脑外把 `os/users.dat` 删掉，`reboot` 就会恢复成无密码、直接 root 登录。
+在电脑外把 `os/users.dat` 删掉，`reboot` 就会恢复成无密码、默认以 `user` 自动登录。
 
 **Q：普通用户不能运行 .lua？**
 

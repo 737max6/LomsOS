@@ -1,5 +1,5 @@
 -- /os/main.lua   LomsOS · 启动与主循环
-local VERSION = "1.0"
+local VERSION = "1.1"
 local UI = dofile("/os/ui.lua")
 local AUTH = dofile("/os/auth.lua")
 local WM = dofile("/os/wm.lua")
@@ -176,7 +176,7 @@ local function main()
         if registry.find("files") then WM.openApp("files") end
     end
     if AUTH.needsLogin() then
-        AUTH.setUser("root")
+        AUTH.setUser("user")
         WM.login(false, function(u)
             if u then
                 WM.notify("已登录: " .. u)
@@ -184,8 +184,9 @@ local function main()
             end
         end)
     else
-        AUTH.setUser("root")
+        AUTH.setUser("user")
         openStart()
+        WM.notify("当前用户: user (用 sudo 切 root)")
     end
     WM.render()
 

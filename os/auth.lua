@@ -77,10 +77,25 @@ function A.isRoot(priv)
 end
 
 -- ---------- 密码 ----------
+-- root 的密码 = sudo 密码: 设 sudo 密码时同时设 root 密码; 改 root 密码时也同步 sudo
 function A.hasPassword(u)
+    if u == "root" then
+        local r = type(data.root) == "string" and data.root ~= ""
+        local s = type(data.sudo) == "string" and data.sudo ~= ""
+        return r or s
+    end
     return type(data[u]) == "string" and data[u] ~= ""
 end
 function A.checkPassword(u, pw)
+    if u == "root" then
+        if type(data.root) == "string" and data.root ~= "" then
+            return rawHash(pw or "", "root") == data.root
+        end
+        if type(data.sudo) == "string" and data.sudo ~= "" then
+            return rawHash(pw or "", "sudo") == data.sudo
+        end
+        return true
+    end
     if not A.hasPassword(u) then return true end
     return rawHash(pw or "", u) == data[u]
 end
@@ -88,6 +103,9 @@ function A.setPassword(u, pw)
     if u ~= "root" and u ~= "user" then return false end
     if pw == nil or pw == "" then return false end
     data[u] = rawHash(pw, u)
+    if u == "root" then
+        data.sudo = rawHash(pw, "sudo")
+    end
     A.save()
     return true
 end
@@ -95,7 +113,7 @@ function A.needsLogin()
     return data.root ~= "" or data.user ~= ""
 end
 
--- sudo: 第一次使用时设置一个新密码, 之后每次要输
+-- sudo: 第一次使用时设置一个新密码 (同时就是 root 密码), 之后每次要输
 function A.sudoHasPassword()
     return type(data.sudo) == "string" and data.sudo ~= ""
 end
@@ -105,6 +123,7 @@ end
 function A.sudoSetPassword(pw)
     if pw == nil or pw == "" then return false end
     data.sudo = rawHash(pw, "sudo")
+    data.root = rawHash(pw, "root")
     A.save()
     return true
 end
