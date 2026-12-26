@@ -415,6 +415,15 @@ local function drawTaskbar()
         hits[#hits + 1] = { x = x, y = y, w = ww, h = 1, a = "win:" .. win.id }
         x = x + ww + 1
     end
+    -- 拖动窗口时: 任务栏给一个可点的 [取消移动] 按钮 (不用键盘也能取消)
+    if W.drag then
+        local label = (S.w < 32) and "[取消]" or "[取消移动]"
+        local dww = UI.clen(label)
+        if x + dww - 1 <= rightLimit then
+            FB.put(x, y, label, colors.white, colors.red)
+            hits[#hits + 1] = { x = x, y = y, w = dww, h = 1, a = "dragcancel" }
+        end
+    end
     W.barHits = hits
 end
 
@@ -625,6 +634,13 @@ function M.touch(x, y)
         return
     end
     if W.drag then
+        local a = hitTest(W.barHits, x, y)
+        if a == "dragcancel" then
+            W.drag = nil
+            W.status = nil
+            return
+        end
+        if y >= S.h then return end
         local d = W.drag
         if d.win then moveWindow(d.win, x - d.offX, y - d.offY) end
         W.drag = nil
@@ -665,7 +681,7 @@ function M.touch(x, y)
                     minimizeWin(win)
                 elseif not win.max then
                     W.drag = { win = win, offX = x - win.x, offY = y - win.y }
-                    notify("移动窗口: 点目标位置放下 (退格取消)")
+                    notify("移动窗口: 点目标位置放下 (任务栏可取消)")
                 end
                 return
             end
@@ -696,6 +712,16 @@ end
 -- 终端鼠标松开: 结束拖动 (显示器触摸没有松开事件, 靠下一次点击放下)
 function M.release()
     if W.drag then W.drag = nil end
+end
+
+-- 右键取消移动 (电脑终端上用鼠标时)
+function M.cancelDrag()
+    if W.drag then
+        W.drag = nil
+        W.status = nil
+        return true
+    end
+    return false
 end
 
 -- ====================== 键盘 ======================
@@ -774,8 +800,7 @@ function M.key(k)
             notify("已取消移动")
             return
         end
-        if k == keys.enter or k == keys.numPadEnter then W.drag = nil; return end
-        if k == keys.left then moveWindow(win, win.x - 1, win.y); return end
+        if k == keys.enter or k == keys.numPadEnter then W.drag = nil; return end        if k == keys.left then moveWindow(win, win.x - 1, win.y); return end
         if k == keys.right then moveWindow(win, win.x + 1, win.y); return end
         if k == keys.up then moveWindow(win, win.x, win.y - 1); return end
         if k == keys.down then moveWindow(win, win.x, win.y + 1); return end

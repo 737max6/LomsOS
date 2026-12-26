@@ -82,8 +82,9 @@ A splash screen shows first, then:
 
   * Title bar buttons: `[-]` minimize, `[+]` maximize (click again to restore), `[x]` close
   * Click the title bar to **pick up** a window (the whole frame turns orange, title becomes
-    `移动: ...`, and the taskbar shows a hint), then click where you want it; arrow keys nudge,
-    `Enter` drops, `Backspace` cancels
+    `移动: ...`), then click where you want it. To cancel, click `[取消移动]` on the taskbar
+    (right-click also cancels on the computer's own terminal). Arrow keys / Enter / Backspace
+    are optional keyboard shortcuts — touch does not need a keyboard.
     (on the computer's own terminal you can drag with the mouse directly)
   * Click a taskbar button: focus / click again to minimize
 

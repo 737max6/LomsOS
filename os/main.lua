@@ -204,7 +204,12 @@ local function main()
                 redraw = true
             end
         elseif e == "mouse_click" and not S.monitor then
-            if p1 == 1 then WM.touch(p2, p3); redraw = true end
+            if p1 == 1 then
+                WM.touch(p2, p3)
+                redraw = true
+            elseif p1 == 2 and WM.cancelDrag then
+                if WM.cancelDrag() then redraw = true end
+            end
         elseif e == "mouse_drag" and not S.monitor then
             if p1 == 1 then WM.dragTo(p2, p3); redraw = true end
         elseif e == "mouse_up" and not S.monitor then
