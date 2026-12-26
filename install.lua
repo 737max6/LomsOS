@@ -1,16 +1,18 @@
 -- ============================================================
 --  LomsOS 一键安装器
---  在空电脑上输入:
---    wget run https://raw.githubusercontent.com/737max6/LomsOS/main/install.lua
+--  在空电脑上输入 (版本号固定, 避免 CDN 缓存到旧文件):
+--    wget run https://raw.githubusercontent.com/737max6/LomsOS/v1.1.0/install.lua
 --  或者用镜像:
---    wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@main/install.lua
+--    wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.1.0/install.lua
 --  装完输入 reboot 进入 LomsOS
 -- ============================================================
 
+local VERSION = "1.1.0"
+
 local MIRRORS = {
-    "https://raw.githubusercontent.com/737max6/LomsOS/main/",
-    "https://cdn.jsdelivr.net/gh/737max6/LomsOS@main/",
-    "https://fastly.jsdelivr.net/gh/737max6/LomsOS@main/",
+    "https://raw.githubusercontent.com/737max6/LomsOS/v" .. VERSION .. "/",
+    "https://cdn.jsdelivr.net/gh/737max6/LomsOS@v" .. VERSION .. "/",
+    "https://fastly.jsdelivr.net/gh/737max6/LomsOS@v" .. VERSION .. "/",
 }
 
 local FILES = {

@@ -34,9 +34,11 @@ root:/> su user
   * 下载 `LomsOS-v1.1.zip` 解压覆盖到电脑目录（`os/users.dat` 和 `/home` 不会被覆盖）
   * 或者重跑一键安装器（同样不会动 `users.dat` 和 `/home`）：
     ```
-    wget run https://raw.githubusercontent.com/737max6/LomsOS/main/install.lua
+    wget run https://raw.githubusercontent.com/737max6/LomsOS/v1.1.0/install.lua
     ```
   * 装完 `reboot`
+  * ⚠️ 请用上面带 `v1.1.0` 的固定版本链接，不要用 `@main`：jsDelivr 对 `@main` 有缓存，
+    可能下到 v1.0 的旧文件
   * 之前已经用 `sudo` 设过密码的电脑：那个 `sudo` 密码会直接当成 root 密码用，
     不用重新设置；`su root` 直接输它就行
 

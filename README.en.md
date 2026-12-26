@@ -54,17 +54,20 @@ just a bit cramped.
 In an empty computer's terminal, type:
 
 ```
-wget run https://raw.githubusercontent.com/737max6/LomsOS/main/install.lua
+wget run https://raw.githubusercontent.com/737max6/LomsOS/v1.1.0/install.lua
 ```
 
 If `raw.githubusercontent.com` is blocked, use the mirror:
 
 ```
-wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@main/install.lua
+wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.1.0/install.lua
 ```
 
 The installer creates `os/`, `apps/`, `startup.lua` and `README.txt`; then type `reboot`.
 (An existing `startup.lua` is backed up to `startup.lua.bak` first.)
+
+> Keep the `v1.1.0` tag in the URL instead of `@main`: jsDelivr caches branches and
+> may serve stale (old-version) files.
 
 ## What happens on boot?
 

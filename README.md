@@ -54,17 +54,20 @@
 不想拷文件？在游戏里的空电脑终端输入这一行（需要电脑能访问外网，单机默认开 HTTP）：
 
 ```
-wget run https://raw.githubusercontent.com/737max6/LomsOS/main/install.lua
+wget run https://raw.githubusercontent.com/737max6/LomsOS/v1.1.0/install.lua
 ```
 
 `raw.githubusercontent.com` 不通就用镜像：
 
 ```
-wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@main/install.lua
+wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.1.0/install.lua
 ```
 
 安装器会自动建好 `os/`、`apps/`、`startup.lua`、`README.txt`，装完输入 `reboot` 就能进桌面。
 （已有的 `startup.lua` 会先备份成 `startup.lua.bak`。）
+
+> 链接里的 `v1.1.0` 是固定版本号，别改回 `@main` —— jsDelivr 对 `@main` 有缓存，
+> 可能下到旧文件（装完还是旧版本）。
 
 ## 开机是什么样？
 
