@@ -1,13 +1,13 @@
 -- ============================================================
 --  LomsOS 一键安装器
 --  在空电脑上输入 (版本号固定, 避免 CDN 缓存到旧文件):
---    wget run https://raw.githubusercontent.com/737max6/LomsOS/v1.2.0/install.lua
+--    wget run https://raw.githubusercontent.com/737max6/LomsOS/v1.2.1/install.lua
 --  或者用镜像:
---    wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.2.0/install.lua
+--    wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.2.1/install.lua
 --  装完输入 reboot 进入 LomsOS
 -- ============================================================
 
-local VERSION = "1.2.0"
+local VERSION = "1.2.1"
 
 local MIRRORS = {
     "https://raw.githubusercontent.com/737max6/LomsOS/v" .. VERSION .. "/",
@@ -40,7 +40,7 @@ end
 
 if not http then
     print("The HTTP API is disabled, online installation is not available")
-    print("Please enable HTTP in the CC: Tweaked configuration, or manually download LomsOS-v1.2.zip and unzip it")
+    print("Please enable HTTP in the CC: Tweaked configuration, or manually download LomsOS-v1.2.1.zip and unzip it")
     return
 end
 
@@ -70,7 +70,7 @@ if not base then
     print("None of the mirrors are accessible. Please verify:")
     print("  1. The HTTP API is enabled")
     print("  2. The computer can access the internet (raw.githubusercontent.com might be blocked in some regions, try jsDelivr)")
-    print("  3. You can also manually download LomsOS-v1.2.zip and extract it to the computer's directory")
+    print("  3. You can also manually download LomsOS-v1.2.1.zip and extract it to the computer's directory")
     return
 end
 
@@ -124,5 +124,5 @@ for _, rel in ipairs(FILES) do
 end
 
 print("")
-print("LomsOS v1.2 Installation Complete!")
+print("LomsOS v1.2.1 Installation Complete!")
 print("Type reboot to restart, and LomsOS will boot automatically")

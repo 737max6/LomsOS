@@ -1,5 +1,5 @@
 -- /os/main.lua   LomsOS · 启动与主循环
-local VERSION = "1.2"
+local VERSION = "1.2.1"
 local UI = dofile("/os/ui.lua")
 local AUTH = dofile("/os/auth.lua")
 local WM = dofile("/os/wm.lua")

@@ -1,4 +1,4 @@
-# 🖥️ LomsOS v1.2 🖥️
+# 🖥️ LomsOS v1.2.1 🖥️
 
 在 CC: Tweaked 电脑上跑的图形桌面操作系统 —— 多窗口、文件管理、记事本、终端、用户权限，全都有。
 
@@ -32,7 +32,7 @@
 
 ## 如何下载？
 
-  1. 点击 **Releases**，下载 `LomsOS-v1.2.zip`
+  1. 点击 **Releases**，下载 `LomsOS-v1.2.1.zip`
   2. 解压后把里面的东西全部放进电脑目录
      `saves/<世界名>/computercraft/computer/<电脑ID>/`
 
@@ -54,19 +54,19 @@
 不想拷文件？在游戏里的空电脑终端输入这一行（需要电脑能访问外网，单机默认开 HTTP）：
 
 ```
-wget run https://raw.githubusercontent.com/737max6/LomsOS/v1.2.0/install.lua
+wget run https://raw.githubusercontent.com/737max6/LomsOS/v1.2.1/install.lua
 ```
 
 `raw.githubusercontent.com` 不通就用镜像：
 
 ```
-wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.2.0/install.lua
+wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.2.1/install.lua
 ```
 
 安装器会自动建好 `os/`、`apps/`、`startup.lua`、`README.txt`，装完输入 `reboot` 就能进桌面。
 （已有的 `startup.lua` 会先备份成 `startup.lua.bak`。）
 
-> 链接里的 `v1.2.0` 是固定版本号，别改回 `@main` —— jsDelivr 对 `@main` 有缓存，
+> 链接里的 `v1.2.1` 是固定版本号，别改回 `@main` —— jsDelivr 对 `@main` 有缓存，
 > 可能下到旧文件（装完还是旧版本）。
 
 ## 开机是什么样？
@@ -100,7 +100,7 @@ wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.2.0/install.lua
 
 | 应用 | 做什么 |
 |---|---|
-| **文件** | 浏览目录、打开文件、新建文件夹/文件、改名、删除（带确认；`/os` 和 `/startup.lua` 受保护）、右侧滚动条 |
+| **文件** | 浏览目录、打开文件、新建文件夹/文件、改名、删除（带确认；`/startup.lua` 受保护；root 可以删除 `/os`，有警告）、右侧滚动条 |
 | **记事本** | 编辑文本、保存/另存、中文输入、行列号、关闭前提醒未保存 |
 | **终端** | 命令行，见下面；输出有滚动条，上下键翻历史命令 |
 | **音乐** | 播放 `/music` 里的 `.dfpwm`；选歌 / 上首下首 / 停止 / 音量，后台也继续播 |
@@ -130,6 +130,10 @@ wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.2.0/install.lua
 | 往 `/apps` 装软件 | ✅ | ❌ |
 | 运行 `.lua` 文件 | ✅ | ❌（root 可以 `allowlua on` 开放） |
 | `reboot` / `shutdown` / `allowlua` | ✅ | 需要 `sudo` |
+
+**root 可以删除 `/os` 文件夹**（文件管理器里选中 `os` 点删除，或终端 `rm /os`）：
+删除前会弹警告，删掉后 LomsOS 无法启动，需要重新运行安装器；普通用户仍然不能动 `/os`，
+`/startup.lua` 仍受保护。
 
 **开机默认以 `user` 登录。** root 没设密码时，`su root` 和登录框里选 root 都会被拒绝；
 先用 `sudo` 切到 root（第一次会设 sudo 密码），再 `passwd root` 给 root 设个密码就行。

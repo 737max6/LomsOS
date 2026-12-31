@@ -1,4 +1,4 @@
-LomsOS v1.2 · 说明
+LomsOS v1.2.1 · 说明
 =============================
 
 一个跑在 CC: Tweaked 电脑上的图形桌面:
@@ -65,7 +65,7 @@ LomsOS v1.2 · 说明
 文件管理器:
   · 键盘: 上下选 / 回车打开 / Backspace 上一级 / Delete 删除
           F2 改名 / r 刷新 / 鼠标点选同触摸
-  · 受保护: /os 目录和 /startup.lua 不能改/删 (防止把系统弄坏)
+  · 受保护: /startup.lua 不能改/删; root 可以删 /os (删除前会警告, 删了要重装才能启动)
   · 删除文件夹会连里面所有内容一起删 (有确认框)
 
 记事本:
@@ -84,7 +84,7 @@ LomsOS v1.2 · 说明
   · PageUp/PageDown 翻看输出
   · 右侧有滚动条: 点哪儿跳哪儿 (顶部最旧, 底部最新)
   · 例: echo 你好 > /hello.txt    然后 open notepad /hello.txt
-  · /os 和 /startup.lua 同样受保护
+  · /startup.lua 仍然受保护; root 可以用 rm 删 /os (会提示, 删了要重装)
 
 音乐:
   · 播放 /music 目录里的 .dfpwm (可选 /music/names.txt: 文件名=显示名)
@@ -138,7 +138,7 @@ root: 所有权限。 user 的限制:
 
   · sudo 后的命令同样受 .lua 开关等规则约束 (sudo 只是临时变成 root)
   · 密码只存哈希, 不存明文 (简单的哈希, 不是加密, 别当真实安全用)
-  · /os 和 /startup.lua 任何人(包括 root) 在文件管理器里都不能改删
+  · /startup.lua 任何人(包括 root) 在文件管理器里都不能改删; root 可以删除 /os
 
 配置
 ----

@@ -43,8 +43,24 @@ end
 
 local function locked(p)
     if p == "/startup.lua" then return true end
-    if p == "/os" or p:sub(1, 4) == "/os/" then return true end
     return false
+end
+
+local function deleteTree(p)
+    local okd, d = pcall(fs.isDir, p)
+    if okd and d then
+        local okl, kids = pcall(fs.list, p)
+        if okl and type(kids) == "table" then
+            for _, k in ipairs(kids) do
+                local child = (p == "/") and ("/" .. k) or (p .. "/" .. k)
+                if not deleteTree(child) then return false end
+            end
+        end
+    end
+    local ok, res = pcall(fs.delete, p)
+    if not ok then return false end
+    if res == false then return false end
+    return true
 end
 
 local function wrapLine(s, w)
@@ -352,9 +368,15 @@ function M.new(ctx, params)
                 elseif not fs.exists(target) then
                     say("不存在: " .. target)
                 else
-                    local ok, err = pcall(fs.delete, target)
-                    if ok then say("已删除: " .. target)
-                    else say("失败: " .. tostring(err)) end
+                    local ok, done = pcall(deleteTree, target)
+                    if ok and done then
+                        say("已删除: " .. target)
+                        if target == "/os" then
+                            say("系统文件夹已删除, 重装后才能再次启动 LomsOS")
+                        end
+                    else
+                        say("失败: " .. tostring(done))
+                    end
                 end
             end
         elseif cmd == "mv" or cmd == "move" then

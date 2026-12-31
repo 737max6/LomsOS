@@ -1,4 +1,4 @@
-# 🖥️ LomsOS v1.2 🖥️
+# 🖥️ LomsOS v1.2.1 🖥️
 
 A graphical desktop OS for **CC: Tweaked** computers — multi-window, file manager, notepad, terminal and a user/permission system.
 
@@ -32,7 +32,7 @@ A graphical desktop OS for **CC: Tweaked** computers — multi-window, file mana
 
 ## How do I download?
 
-  1. Click **Releases** on the right and grab `LomsOS-v1.2.zip`
+  1. Click **Releases** on the right and grab `LomsOS-v1.2.1.zip`
   2. Unzip everything into your computer's folder:
      `saves/<world>/computercraft/computer/<id>/`
 
@@ -54,19 +54,19 @@ just a bit cramped.
 In an empty computer's terminal, type:
 
 ```
-wget run https://raw.githubusercontent.com/737max6/LomsOS/v1.2.0/install.lua
+wget run https://raw.githubusercontent.com/737max6/LomsOS/v1.2.1/install.lua
 ```
 
 If `raw.githubusercontent.com` is blocked, use the mirror:
 
 ```
-wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.2.0/install.lua
+wget run https://cdn.jsdelivr.net/gh/737max6/LomsOS@v1.2.1/install.lua
 ```
 
 The installer creates `os/`, `apps/`, `startup.lua` and `README.txt`; then type `reboot`.
 (An existing `startup.lua` is backed up to `startup.lua.bak` first.)
 
-> Keep the `v1.2.0` tag in the URL instead of `@main`: jsDelivr caches branches and
+> Keep the `v1.2.1` tag in the URL instead of `@main`: jsDelivr caches branches and
 > may serve stale (old-version) files.
 
 ## What happens on boot?
@@ -101,7 +101,7 @@ A splash screen shows first, then:
 
 | App | What it does |
 |---|---|
-| **文件 (Files)** | Browse, open, create folders/files, rename, delete (with confirm; `/os` and `/startup.lua` protected), scrollbar |
+| **文件 (Files)** | Browse, open, create folders/files, rename, delete (with confirm; `/startup.lua` protected; root can delete `/os` with a warning), scrollbar |
 | **记事本 (Notepad)** | Edit text, save / save as, Chinese input, line/column, warns about unsaved changes |
 | **终端 (Terminal)** | Command line (see below), scrollbar, Up/Down command history |
 | **音乐 (Music)** | Plays `.dfpwm` files in `/music`; pick songs, prev/next, stop, volume; keeps playing in background |
@@ -131,6 +131,10 @@ Two accounts: **root** (admin) and **user** (regular).
 | Write to `/apps` (install software) | ✅ | ❌ |
 | Run `.lua` files | ✅ | ❌ (root can `allowlua on` to allow) |
 | `reboot` / `shutdown` / `allowlua` | ✅ | needs `sudo` |
+
+**Root can delete the `/os` folder** (select `os` in Files and delete, or `rm /os` in the terminal):
+a warning is shown first; once `/os` is gone LomsOS cannot boot and the installer must be run again.
+Regular users still cannot touch `/os`, and `/startup.lua` remains protected.
 
 **The system boots as `user` by default.** While root has no password, `su root` and choosing
 root in the login dialog are both refused; use `sudo` to become root (the first time sets a

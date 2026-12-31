@@ -23,7 +23,6 @@ end
 
 local function locked(p)
     if p == "/startup.lua" then return true end
-    if p == "/os" or p:sub(1, 4) == "/os/" then return true end
     return false
 end
 
@@ -200,6 +199,19 @@ function M.new(ctx, params)
         if locked(e.full) then say("受保护, 不能删除"); return end
         if not AUTH.canDelete(e.full) then say("权限不足: 普通用户只能删除 /home/user 里的文件"); return end
         local what = e.dir and ("文件夹 " .. e.name .. " 及里面所有内容") or e.name
+        if e.full == "/os" then
+            ctx.confirm("删除系统文件夹 /os? 删除后 LomsOS 将无法启动!", function()
+                if locked(e.full) then return end
+                if not AUTH.canDelete(e.full) then return end
+                if deleteTree(e.full) then
+                    refresh()
+                    say("已删除系统文件夹 /os (需要重新安装才能启动)")
+                else
+                    say("删除失败")
+                end
+            end)
+            return
+        end
         ctx.confirm("删除 " .. what .. " ?", function()
             if locked(e.full) then return end
             if not AUTH.canDelete(e.full) then return end
