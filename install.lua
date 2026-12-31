@@ -34,13 +34,13 @@ local FILES = {
 
 local function fail(msg)
     print("")
-    print("安装失败: " .. tostring(msg))
-    print("电脑没有被修改。")
+    print("Installation Failed!: " .. tostring(msg))
+    print("The computer has not been tampered with")
 end
 
 if not http then
-    print("HTTP API 被禁用了, 无法在线安装。")
-    print("请在 CC: Tweaked 配置里开启 HTTP, 或者手动下载 LomsOS-v1.2.zip 解压。")
+    print("The HTTP API is disabled, online installation is not available")
+    print("Please enable HTTP in the CC: Tweaked configuration, or manually download LomsOS-v1.2.zip and unzip it")
     return
 end
 
@@ -56,21 +56,21 @@ end
 -- 先找能用的镜像
 local base = nil
 for _, m in ipairs(MIRRORS) do
-    write("连接 " .. m .. " ... ")
+    write("Connecting to " .. m .. " ... ")
     local body = download(m .. "os/main.lua")
     if body then
         base = m
         print("OK")
         break
     end
-    print("失败")
+    print("Failure")
 end
 if not base then
     print("")
-    print("所有镜像都连不上。请确认:")
-    print("  1. 电脑的 HTTP API 已开启")
-    print("  2. 能访问外网 (raw.githubusercontent.com 在国内可能不通, 会试 jsDelivr)")
-    print("  3. 也可以手动下载 LomsOS-v1.2.zip 解压到电脑目录")
+    print("None of the mirrors are accessible. Please verify:")
+    print("  1. The HTTP API is enabled")
+    print("  2. The computer can access the internet (raw.githubusercontent.com might be blocked in some regions, try jsDelivr)")
+    print("  3. You can also manually download LomsOS-v1.2.zip and extract it to the computer's directory")
     return
 end
 
@@ -79,7 +79,7 @@ local contents = {}
 for i, rel in ipairs(FILES) do
     local body = download(base .. rel)
     if not body then
-        fail("下载失败: " .. rel)
+        fail("Download failed: " .. rel)
         return
     end
     contents[rel] = body
@@ -97,32 +97,32 @@ if fs.exists("/startup.lua") then
         if b then
             b.write(old)
             b.close()
-            print("已把旧的 startup.lua 备份为 startup.lua.bak")
+            print("Backed up the old startup.lua to startup.lua.bak")
         end
     end)
-    if not ok then print("(备份旧 startup.lua 失败, 继续安装)") end
+    if not ok then print("(Failed to back up the old startup.lua, continuing)") end
 end
 
 for _, d in ipairs({ "/os", "/apps" }) do
     if not fs.exists(d) then
         local ok, err = pcall(fs.makeDir, d)
-        if not ok then fail("无法创建目录 " .. d .. ": " .. tostring(err)); return end
+        if not ok then fail("Unable to create directory " .. d .. ": " .. tostring(err)); return end
     end
 end
 
 for _, rel in ipairs(FILES) do
     local ok, err = pcall(function()
         local h = fs.open("/" .. rel, "w")
-        if not h then error("打不开文件") end
+        if not h then error("Unable to open file") end
         h.write(contents[rel])
         h.close()
     end)
     if not ok then
-        fail("写入失败: " .. rel .. " (" .. tostring(err) .. ")")
+        fail("Write failed: " .. rel .. " (" .. tostring(err) .. ")")
         return
     end
 end
 
 print("")
-print("LomsOS v1.2 安装完成!")
-print("输入 reboot 重启, 开机就会自动进入 LomsOS")
+print("LomsOS v1.2 Installation Complete!")
+print("Type reboot to restart, and LomsOS will boot automatically")
